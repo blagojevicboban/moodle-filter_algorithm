@@ -12,6 +12,10 @@ text is shown (a Page, course summary, forum post, quiz text…), the diagram ge
 > Status: **stable** (2.2).
 >
 > 🌐 **Live demo:** [demo.codelabedu.com](https://demo.codelabedu.com) (log in as a guest, or use `teacher` / `student` with password `Demo-2026`; reset every night)
+>
+> **Video:** [Algorithm for Moodle walkthrough](https://youtu.be/RA2PL18nB7o)
+
+![Algorithm for Moodle interactive demo](docs/screenshots/hero.gif)
 
 ## ✨ Features
 
