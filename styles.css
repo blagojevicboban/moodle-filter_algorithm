@@ -1,1 +1,36 @@
 /* The viewer styles live in tiny_algorithm (styles.css), next to the runner module that builds the markup. */
+
+/* Follow the teacher (filter_algorithm/live): the badge of the teacher and the bar of the students. */
+.filter_algorithm-live {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .25rem;
+}
+
+.filter_algorithm-live:empty {
+    display: none;
+}
+
+.filter_algorithm-live-badge {
+    padding: .1rem .5rem;
+    border-radius: 1rem;
+    background: #ca3120;
+    color: #fff;
+    font-size: .75rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.filter_algorithm-live-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    font-size: .875rem;
+}
+
+.filter_algorithm-live-bar[hidden] {
+    display: none;
+}

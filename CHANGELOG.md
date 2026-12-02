@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.21.0 – 2026-12-02 (stable)
+
+- **Follow the teacher:** a teacher with the capability filter/algorithm:broadcast (teachers and managers) gets a
+  Broadcast live button above an exercise or a running diagram. While it is on, the students of the page are offered
+  Follow the teacher: their diagram then shows the teacher's algorithm and the step of the teacher's run (the run is
+  repeated with the same Random numbers and inputs). Following is never automatic; Take a copy keeps the teacher's
+  algorithm as the student's own copy, and Stop following brings back the student's copy. The end of the broadcast
+  ends following. In a course with separate groups a student follows only a teacher of their groups.
+- Short web service calls and polling, so it works on every host: filter_algorithm_live_publish and
+  filter_algorithm_live_get; the table filter_algorithm_live keeps one row per exercise and teacher while it lasts
+  (removed when the broadcast ends, or by the daily task two hours after the last change).
+- The privacy API describes the broadcasts; the daily task also removes copies of pages that no longer exist.
+- Requires tiny_algorithm 2.32.0.
+
 ## 2.20.0 – 2026-11-17 (stable)
 
 - **Twelve new languages:** German, French, Spanish, Italian, Portuguese, Polish, Croatian, Bosnian, Slovenian,

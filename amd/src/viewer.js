@@ -30,6 +30,7 @@ import {deserializeTests} from 'tiny_algorithm/tests';
 import {load as loadStrings} from 'tiny_algorithm/langstrings';
 import {eventTypes} from 'core_filters/events';
 import Ajax from 'core/ajax';
+import {broadcaster, follower} from 'filter_algorithm/live';
 
 // The class marks images whose attributes were removed by Moodle's HTML cleaning; they are read back from the SVG file.
 const SELECTOR = 'img[data-algorithm][data-algorithm-run], img.tiny_algorithm-run';
@@ -43,7 +44,7 @@ let observer = null;
 // Code languages of the site and the course (tiny_algorithm/codelang).
 let codeConfig = {};
 // The class view: the context of the page, whether the user sends their copies and whether they see the class.
-let work = {contextid: 0, share: false, view: false};
+let work = {contextid: 0, share: false, view: false, broadcast: false, follow: false};
 
 /**
  * Send the student's copy of an exercise to the class view.
@@ -74,6 +75,58 @@ const loadClass = (workkey) => Ajax.call([{methodname: 'filter_algorithm_get_cla
     args: {contextid: work.contextid, workkey}}])[0].then((r) => r.copies);
 
 /**
+ * A key that tells the exercise apart on the page, the same for the teacher and the students (a hash of its model).
+ *
+ * @param {string} text the model of the exercise
+ * @returns {string}
+ */
+const liveKey = (text) => {
+    let h = 7;
+    for (let i = 0; i < text.length; i++) {
+        h = (h * 31 + text.charCodeAt(i)) % 4294967296;
+    }
+    return `l${h.toString(16)}`;
+};
+
+/**
+ * What follow the teacher needs of a plain diagram: the step of the run.
+ *
+ * @param {AlgorithmRunner} runner
+ * @returns {Object}
+ */
+const runnerTarget = (runner) => ({
+    editable: false,
+    getState: () => ({program: '', position: runner.position()}),
+    onChange: (callback) => {
+        runner.onPosition = callback;
+    },
+    apply: (program, position) => runner.follow(position),
+    stop: () => runner.reset(),
+});
+
+/**
+ * Follow the teacher (filter_algorithm/live): the teacher's button Broadcast live, or the students' offer to follow.
+ *
+ * @param {HTMLElement} host the diagram
+ * @param {Object} target the diagram as follow the teacher sees it
+ * @param {string} model the model of the exercise
+ */
+const liveFor = (host, target, model) => {
+    if (!work.contextid || (!work.broadcast && !work.follow)) {
+        return;
+    }
+    const bar = document.createElement('div');
+    bar.className = 'filter_algorithm-live';
+    host.prepend(bar);
+    const args = {bar, target, contextid: work.contextid, workkey: liveKey(model)};
+    if (work.broadcast) {
+        broadcaster(args);
+    } else {
+        follower(args);
+    }
+};
+
+/**
  * Replace an algorithm image with its interactive diagram.
  *
  * @param {HTMLImageElement} img
@@ -98,7 +151,8 @@ const show = async(img) => {
         codeConfig,
     };
     if (img.getAttribute('data-algorithm-edit') !== '1') {
-        new AlgorithmRunner(host, program, opts);
+        const runner = new AlgorithmRunner(host, program, opts);
+        liveFor(host, runnerTarget(runner), img.getAttribute('data-algorithm'));
         return;
     }
     let solution = null;
@@ -108,7 +162,7 @@ const show = async(img) => {
     } catch (e) {
         solution = null; // A broken solution only hides the Show solution button.
     }
-    new AlgorithmWorkspace(host, {
+    const workspace = new AlgorithmWorkspace(host, {
         ...opts,
         starter: program,
         solution,
@@ -119,6 +173,7 @@ const show = async(img) => {
         loadClass: work.view && work.contextid ? loadClass : null,
         loadMine: work.share && work.contextid ? loadMine : null,
     });
+    liveFor(host, workspace.liveTarget(), img.getAttribute('data-algorithm'));
 };
 
 /**
@@ -171,7 +226,7 @@ const mount = (root) => {
  * Start the viewer on the page.
  *
  * @param {Object} [config] code languages of the site and the course
- * @param {Object} [classWork] the class view: {contextid, share, view}
+ * @param {Object} [classWork] the class view and follow the teacher: {contextid, share, view, broadcast, follow}
  */
 export const init = async(config = {}, classWork = {}) => {
     codeConfig = config || {};

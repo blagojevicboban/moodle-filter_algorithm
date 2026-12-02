@@ -46,4 +46,19 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'filter/algorithm:viewclasswork',
     ],
+    'filter_algorithm_live_publish' => [
+        'classname' => \filter_algorithm\external\live::class,
+        'methodname' => 'publish',
+        'description' => 'Follow the teacher: keep the teacher\'s algorithm of an exercise for the followers, or end it.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'filter/algorithm:broadcast',
+    ],
+    'filter_algorithm_live_get' => [
+        'classname' => \filter_algorithm\external\live::class,
+        'methodname' => 'get',
+        'description' => 'Follow the teacher: the newest broadcast of an exercise.',
+        'type' => 'read',
+        'ajax' => true,
+    ],
 ];

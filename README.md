@@ -159,3 +159,12 @@ When a student opens an exercise, the workspace (tiny_algorithm 2.19) also asks 
 uses the newer one: a copy changed at school continues at home. A copy that is being edited is never replaced, and
 **Restore original** removes the copy in the browser and on the server. Without `filter/algorithm:sharework` the copy
 stays in the browser only. The copies are deleted with their activity or course.
+
+## Follow the teacher (2.21)
+
+Teachers with `filter/algorithm:broadcast` (teacher, editing teacher and manager roles) get a **Broadcast live** button
+above an exercise or a running diagram. While it is on, the other users of the page are offered **Follow the teacher**:
+their diagram shows the teacher's algorithm and the step of the teacher's run. Following is never automatic; **Take a
+copy** keeps the algorithm as the student's own copy and **Stop following** brings back the student's copy. It uses
+short web service calls and polling (no extra server). In separate groups a student follows only a teacher of their
+groups. Requires tiny_algorithm 2.32.0.

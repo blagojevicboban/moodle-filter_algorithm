@@ -48,6 +48,12 @@ class provider implements
             'program' => 'privacy:metadata:work:program',
             'timemodified' => 'privacy:metadata:work:timemodified',
         ], 'privacy:metadata:work');
+        $collection->add_database_table('filter_algorithm_live', [
+            'contextid' => 'privacy:metadata:live:contextid',
+            'userid' => 'privacy:metadata:live:userid',
+            'program' => 'privacy:metadata:live:program',
+            'timemodified' => 'privacy:metadata:live:timemodified',
+        ], 'privacy:metadata:live');
         return $collection;
     }
 
@@ -63,6 +69,10 @@ class provider implements
             'SELECT DISTINCT contextid FROM {filter_algorithm_work} WHERE userid = :userid',
             ['userid' => $userid]
         );
+        $contextlist->add_from_sql(
+            'SELECT DISTINCT contextid FROM {filter_algorithm_live} WHERE userid = :userid',
+            ['userid' => $userid]
+        );
         return $contextlist;
     }
 
@@ -75,6 +85,11 @@ class provider implements
         $userlist->add_from_sql(
             'userid',
             'SELECT userid FROM {filter_algorithm_work} WHERE contextid = :contextid',
+            ['contextid' => $userlist->get_context()->id]
+        );
+        $userlist->add_from_sql(
+            'userid',
+            'SELECT userid FROM {filter_algorithm_live} WHERE contextid = :contextid',
             ['contextid' => $userlist->get_context()->id]
         );
     }
@@ -106,6 +121,20 @@ class provider implements
                 (object) ['copies' => $copies]
             );
         }
+        // The teacher's broadcasts (follow the teacher).
+        foreach ($contextlist->get_contexts() as $context) {
+            $records = $DB->get_records('filter_algorithm_live', ['contextid' => $context->id, 'userid' => $userid]);
+            if ($records) {
+                writer::with_context($context)->export_data(
+                    [get_string('privacy:pathlive', 'filter_algorithm')],
+                    (object) ['broadcasts' => array_map(
+                        fn($r) => (object) ['exercise' => $r->workkey, 'algorithm' => $r->program,
+                            'timemodified' => transform::datetime($r->timemodified)],
+                        array_values($records)
+                    )]
+                );
+            }
+        }
     }
 
     /**
@@ -116,6 +145,7 @@ class provider implements
     public static function delete_data_for_all_users_in_context(\context $context) {
         global $DB;
         $DB->delete_records('filter_algorithm_work', ['contextid' => $context->id]);
+        $DB->delete_records('filter_algorithm_live', ['contextid' => $context->id]);
     }
 
     /**
@@ -128,6 +158,7 @@ class provider implements
         $userid = $contextlist->get_user()->id;
         foreach ($contextlist->get_contexts() as $context) {
             $DB->delete_records('filter_algorithm_work', ['contextid' => $context->id, 'userid' => $userid]);
+            $DB->delete_records('filter_algorithm_live', ['contextid' => $context->id, 'userid' => $userid]);
         }
     }
 
@@ -145,5 +176,6 @@ class provider implements
         [$insql, $params] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
         $params['contextid'] = $userlist->get_context()->id;
         $DB->delete_records_select('filter_algorithm_work', "contextid = :contextid AND userid {$insql}", $params);
+        $DB->delete_records_select('filter_algorithm_live', "contextid = :contextid AND userid {$insql}", $params);
     }
 }

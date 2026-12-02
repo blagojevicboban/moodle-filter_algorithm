@@ -56,10 +56,14 @@ class text_filter extends \core_filters\text_filter {
             $config = \tiny_algorithm\local\code_language::for_context($PAGE->context);
             // The class view: students send their copies of the exercises, teachers see the copies of the class.
             $context = $PAGE->context;
-            $work = ['contextid' => $context->id, 'share' => false, 'view' => false];
+            $work = ['contextid' => $context->id, 'share' => false, 'view' => false,
+                'broadcast' => false, 'follow' => false];
             if (isloggedin() && !isguestuser() && $context->get_course_context(false)) {
                 $work['share'] = has_capability('filter/algorithm:sharework', $context);
                 $work['view'] = has_capability('filter/algorithm:viewclasswork', $context);
+                // Follow the teacher: the teacher broadcasts, everyone else who is logged in may follow.
+                $work['broadcast'] = has_capability('filter/algorithm:broadcast', $context);
+                $work['follow'] = !$work['broadcast'];
             }
             $PAGE->requires->js_call_amd('filter_algorithm/viewer', 'init', [$config, $work]);
         }

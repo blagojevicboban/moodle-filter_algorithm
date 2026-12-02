@@ -49,5 +49,6 @@ class observer {
     public static function remove_orphans(): void {
         global $DB;
         $DB->delete_records_select('filter_algorithm_work', 'NOT EXISTS (SELECT 1 FROM {context} c WHERE c.id = contextid)');
+        $DB->delete_records_select('filter_algorithm_live', 'NOT EXISTS (SELECT 1 FROM {context} c WHERE c.id = contextid)');
     }
 }

@@ -36,6 +36,16 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
+    // Broadcast an exercise live, so the students of the page can follow the teacher's algorithm and steps.
+    'filter/algorithm:broadcast' => [
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_COURSE,
+        'archetypes' => [
+            'teacher' => CAP_ALLOW,
+            'editingteacher' => CAP_ALLOW,
+            'manager' => CAP_ALLOW,
+        ],
+    ],
     // Send one's own copy of an exercise to the server, so the teacher can see it in the class view.
     'filter/algorithm:sharework' => [
         'captype' => 'write',
