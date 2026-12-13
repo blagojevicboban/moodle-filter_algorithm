@@ -65,7 +65,9 @@ class text_filter extends \core_filters\text_filter {
                 $work['broadcast'] = has_capability('filter/algorithm:broadcast', $context);
                 $work['follow'] = !$work['broadcast'];
             }
-            $PAGE->requires->js_call_amd('filter_algorithm/viewer', 'init', [$config, $work]);
+            // The tutor character (local_labtutor, optional): null when the plugin is missing or off on this page.
+            $tutor = class_exists('\\local_labtutor\\local\\tutor') ? \local_labtutor\local\tutor::config($context) : null;
+            $PAGE->requires->js_call_amd('filter_algorithm/viewer', 'init', [$config, $work, $tutor]);
         }
         return $text;
     }

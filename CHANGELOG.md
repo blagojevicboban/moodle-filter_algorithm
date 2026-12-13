@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.22.0 – 2026-12-13 (stable)
+
+- **The tutor (optional):** with the plugin local_labtutor installed and switched on, an exercise gets a tutor character
+  (Tesla) above it. The student clicks Ask and gets a hint in three levels (a question, the place, what to change); the
+  tutor sees the student's flowchart as pseudo-code, the exercise text and the last errors of the run and tests, and never
+  gives the finished solution. Never in quizzes. Without local_labtutor nothing changes.
+
 ## 2.21.0 – 2026-12-02 (stable)
 
 - **Follow the teacher:** a teacher with the capability filter/algorithm:broadcast (teachers and managers) gets a

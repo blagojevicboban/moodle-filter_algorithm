@@ -26,6 +26,7 @@ import {deserialize} from 'tiny_algorithm/model';
 import {AlgorithmRunner} from 'tiny_algorithm/runner';
 import {renderProgram} from 'tiny_algorithm/render';
 import {AlgorithmWorkspace} from 'tiny_algorithm/workspace';
+import {generate} from 'tiny_algorithm/codegen';
 import {deserializeTests} from 'tiny_algorithm/tests';
 import {load as loadStrings} from 'tiny_algorithm/langstrings';
 import {eventTypes} from 'core_filters/events';
@@ -45,6 +46,8 @@ let observer = null;
 let codeConfig = {};
 // The class view: the context of the page, whether the user sends their copies and whether they see the class.
 let work = {contextid: 0, share: false, view: false, broadcast: false, follow: false};
+// The tutor character (local_labtutor): its settings, or null when it is off on this page.
+let tutor = null;
 
 /**
  * Send the student's copy of an exercise to the class view.
@@ -127,6 +130,60 @@ const liveFor = (host, target, model) => {
 };
 
 /**
+ * The text of the exercise: the first paragraphs or headings just before the diagram, as the teacher wrote them.
+ *
+ * @param {HTMLElement} host
+ * @returns {string}
+ */
+const taskText = (host) => {
+    const parts = [];
+    for (let el = host.previousElementSibling; el && parts.length < 3; el = el.previousElementSibling) {
+        if (el.matches('p, h1, h2, h3, h4, ul, ol')) {
+            parts.unshift(el.textContent.trim());
+        }
+    }
+    return parts.join('\n').slice(0, 1500);
+};
+
+/**
+ * What the lab said last: the error of the run and the notes of the failed tests, as the student sees them.
+ *
+ * @param {HTMLElement} host
+ * @returns {string}
+ */
+const problemText = (host) => [...host.querySelectorAll('.tiny_algorithm-error, .tiny_algorithm-test-note')]
+    .map((e) => e.textContent.trim()).filter(Boolean).slice(-5).join('\n');
+
+/**
+ * Add the tutor character to an exercise, when the site has local_labtutor and it is on for this page. The tutor gets the
+ * student's flowchart as pseudo-code and answers with hints, never with the solution.
+ *
+ * @param {HTMLElement} host the exercise
+ * @param {AlgorithmWorkspace} workspace
+ */
+const addTutor = async(host, workspace) => {
+    if (!tutor) {
+        return;
+    }
+    try {
+        const {mount: mountTutor} = await import('local_labtutor/avatar');
+        await mountTutor(host, {
+            contextid: tutor.contextid,
+            kind: 'algorithm',
+            name: tutor.name,
+            ai: tutor.ai,
+            lang: () => '',
+            getTask: () => taskText(host),
+            getWork: () => generate('pseudo', workspace.current()),
+            getProblem: () => problemText(host),
+            first: true,
+        });
+    } catch (e) {
+        // The tutor is an extra: without its module the exercise works as before.
+    }
+};
+
+/**
  * Replace an algorithm image with its interactive diagram.
  *
  * @param {HTMLImageElement} img
@@ -174,6 +231,7 @@ const show = async(img) => {
         loadMine: work.share && work.contextid ? loadMine : null,
     });
     liveFor(host, workspace.liveTarget(), img.getAttribute('data-algorithm'));
+    addTutor(host, workspace);
 };
 
 /**
@@ -227,9 +285,11 @@ const mount = (root) => {
  *
  * @param {Object} [config] code languages of the site and the course
  * @param {Object} [classWork] the class view and follow the teacher: {contextid, share, view, broadcast, follow}
+ * @param {?Object} [tutorConfig] the tutor character of local_labtutor: {contextid, name, ai}, null when it is off
  */
-export const init = async(config = {}, classWork = {}) => {
+export const init = async(config = {}, classWork = {}, tutorConfig = null) => {
     codeConfig = config || {};
+    tutor = tutorConfig || null;
     work = {...work, ...(classWork || {})};
     await loadStrings();
     mount(document);
