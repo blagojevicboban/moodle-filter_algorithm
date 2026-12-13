@@ -186,6 +186,27 @@ const problemText = (host) => [...host.querySelectorAll('.tiny_algorithm-error, 
     .map((e) => e.textContent.trim()).filter(Boolean).slice(-5).join('\n');
 
 /**
+ * Build a compact DOM block with the latest error or failed test notes for rule-based tutor hints (no AI needed).
+ *
+ * @param {HTMLElement} host
+ * @returns {?HTMLElement}
+ */
+const explainProblem = (host) => {
+    const notes = [...host.querySelectorAll('.tiny_algorithm-error, .tiny_algorithm-test-note')]
+        .map((e) => e.textContent.trim()).filter(Boolean).slice(-3);
+    if (!notes.length) {
+        return null;
+    }
+    const box = document.createElement('div');
+    notes.forEach((line) => {
+        const p = document.createElement('div');
+        p.textContent = line;
+        box.append(p);
+    });
+    return box;
+};
+
+/**
  * Add the tutor character to an exercise, when the site has local_labtutor and it is on for this page. The tutor gets the
  * student's flowchart as pseudo-code and answers with hints, never with the solution.
  *
@@ -212,6 +233,7 @@ const addTutor = async(host, workspace, explicitTask = '') => {
                 return hasBlocks ? generate('pseudo', p) : '';
             },
             getProblem: () => problemText(host),
+            explain: () => explainProblem(host),
             first: true,
         });
     } catch (e) {
