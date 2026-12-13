@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.22.1 – 2026-12-13 (stable)
+
+- **Tutor sees the failed tests:** the tutor now gets the number of passed tests and, for the first failed tests, the inputs,
+  the expected and the actual output and the notes of the lab. Without AI it shows the same facts (for example
+  `5: 15 ≠ 10`) under its generic hint.
+
 ## 2.22.0 – 2026-12-13 (stable)
 
 - **The tutor (optional):** with the plugin local_labtutor installed and switched on, an exercise gets a tutor character
