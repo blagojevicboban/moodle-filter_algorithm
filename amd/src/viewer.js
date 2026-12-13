@@ -177,33 +177,89 @@ const taskText = (host, explicitTask = '') => {
 };
 
 /**
- * What the lab said last: the error of the run and the notes of the failed tests, as the student sees them.
+ * The tests the student has run, as the lab shows them: the pass or fail mark, the inputs, both outputs and the notes of
+ * the lab (the first wrong line, the block that wrote it, the values before it).
+ *
+ * @param {HTMLElement} host
+ * @returns {{pass: number, total: number, failed: Object[]}}
+ */
+const testState = (host) => {
+    const rows = [...host.querySelectorAll('li.tiny_algorithm-test')]
+        .filter((row) => row.querySelector('.tiny_algorithm-test-mark'));
+    const failed = rows.filter((row) => row.querySelector('.tiny_algorithm-test-mark.tiny_algorithm-fail')).map((row) => {
+        const outs = [...row.querySelectorAll('.tiny_algorithm-test-out')].map((e) => e.textContent.trim());
+        const inputs = row.querySelector('.tiny_algorithm-test-inputs');
+        return {
+            inputs: inputs ? inputs.textContent.trim() : '',
+            expected: outs[0] || '',
+            actual: outs[1] || '',
+            notes: [...row.querySelectorAll('.tiny_algorithm-error, .tiny_algorithm-test-note')]
+                .map((e) => e.textContent.trim()).filter(Boolean),
+        };
+    });
+    return {pass: rows.length - failed.length, total: rows.length, failed};
+};
+
+/**
+ * The last error of a run outside the tests, if any.
  *
  * @param {HTMLElement} host
  * @returns {string}
  */
-const problemText = (host) => [...host.querySelectorAll('.tiny_algorithm-error, .tiny_algorithm-test-note')]
-    .map((e) => e.textContent.trim()).filter(Boolean).slice(-5).join('\n');
+const runError = (host) => {
+    const errors = [...host.querySelectorAll('.tiny_algorithm-error')].filter((e) => !e.closest('li.tiny_algorithm-test'));
+    return errors.length ? errors[errors.length - 1].textContent.trim() : '';
+};
 
 /**
- * Build a compact DOM block with the latest error or failed test notes for rule-based tutor hints (no AI needed).
+ * What the lab said last, for the prompt of the tutor: the error of a run and the failed tests with inputs, expected
+ * and actual output and the notes of the lab, as the student sees them.
+ *
+ * @param {HTMLElement} host
+ * @returns {string}
+ */
+const problemText = (host) => {
+    const lines = [runError(host)].filter(Boolean);
+    const state = testState(host);
+    if (state.total) {
+        lines.push(`Tests passed: ${state.pass} of ${state.total}`);
+    }
+    state.failed.slice(0, 2).forEach((t, i) => {
+        lines.push(`Failed test ${i + 1}: input ${t.inputs || '(none)'}`, `Expected output: ${t.expected}`,
+            `Actual output: ${t.actual || '(nothing)'}`, ...t.notes.slice(0, 3));
+    });
+    return lines.join('\n');
+};
+
+/**
+ * Build a compact DOM block for the rule-based hints of the tutor (no AI needed): a run error, the result of the
+ * checks, and for the first failed test its input, both outputs and the notes of the lab.
  *
  * @param {HTMLElement} host
  * @returns {?HTMLElement}
  */
 const explainProblem = (host) => {
-    const notes = [...host.querySelectorAll('.tiny_algorithm-error, .tiny_algorithm-test-note')]
-        .map((e) => e.textContent.trim()).filter(Boolean).slice(-3);
-    if (!notes.length) {
-        return null;
-    }
     const box = document.createElement('div');
-    notes.forEach((line) => {
+    const add = (text) => {
         const p = document.createElement('div');
-        p.textContent = line;
+        p.textContent = text;
         box.append(p);
-    });
-    return box;
+    };
+    const error = runError(host);
+    if (error) {
+        add(error);
+    }
+    const state = testState(host);
+    if (state.total) {
+        add(`${state.pass} / ${state.total}`);
+    }
+    const first = state.failed[0];
+    if (first) {
+        const flat = (text) => text.replace(/\s+/g, ' ');
+        add(`${first.inputs}: ${flat(first.expected)} \u2260 ${flat(first.actual) || '-'}`);
+        first.notes.slice(0, 3).forEach(add);
+    }
+    return box.childElementCount ? box : null;
 };
 
 /**
