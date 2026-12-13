@@ -118,9 +118,14 @@ const liveFor = (host, target, model) => {
     if (!work.contextid || (!work.broadcast && !work.follow)) {
         return;
     }
-    const bar = document.createElement('div');
+    const wsBar = host.querySelector('.tiny_algorithm-ws-bar');
+    const bar = document.createElement(wsBar ? 'span' : 'div');
     bar.className = 'filter_algorithm-live';
-    host.prepend(bar);
+    if (wsBar) {
+        wsBar.append(bar);
+    } else {
+        host.prepend(bar);
+    }
     const args = {bar, target, contextid: work.contextid, workkey: liveKey(model)};
     if (work.broadcast) {
         broadcaster(args);
