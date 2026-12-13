@@ -130,17 +130,43 @@ const liveFor = (host, target, model) => {
 };
 
 /**
- * The text of the exercise: the first paragraphs or headings just before the diagram, as the teacher wrote them.
+ * Collect up to three text blocks right before an element, stopping at another algorithm exercise.
+ *
+ * @param {HTMLElement} node
+ * @returns {string[]}
+ */
+const prevTaskBlocks = (node) => {
+    const parts = [];
+    for (let el = node.previousElementSibling; el && parts.length < 3; el = el.previousElementSibling) {
+        if (el.matches('.tiny_algorithm-viewer-host') || el.querySelector('.tiny_algorithm-viewer-host')) {
+            break;
+        }
+        if (el.matches('p, h1, h2, h3, h4, ul, ol')) {
+            const text = el.textContent.trim();
+            if (text) {
+                parts.unshift(text);
+            }
+        }
+    }
+    return parts;
+};
+
+/**
+ * The exercise text for the tutor: explicit data-algorithm-task attribute if present, otherwise up to three text blocks
+ * before the diagram (stepping out of a single-exercise wrapper paragraph/div such as TinyMCE's <p><img></p>).
  *
  * @param {HTMLElement} host
+ * @param {string} [explicitTask]
  * @returns {string}
  */
-const taskText = (host) => {
-    const parts = [];
-    for (let el = host.previousElementSibling; el && parts.length < 3; el = el.previousElementSibling) {
-        if (el.matches('p, h1, h2, h3, h4, ul, ol')) {
-            parts.unshift(el.textContent.trim());
-        }
+const taskText = (host, explicitTask = '') => {
+    if (explicitTask && explicitTask.trim()) {
+        return explicitTask.trim().slice(0, 1500);
+    }
+    let parts = prevTaskBlocks(host);
+    if (!parts.length && host.parentElement && host.parentElement.matches('p, div') &&
+            host.parentElement.querySelectorAll('.tiny_algorithm-viewer-host').length === 1) {
+        parts = prevTaskBlocks(host.parentElement);
     }
     return parts.join('\n').slice(0, 1500);
 };
@@ -160,8 +186,9 @@ const problemText = (host) => [...host.querySelectorAll('.tiny_algorithm-error, 
  *
  * @param {HTMLElement} host the exercise
  * @param {AlgorithmWorkspace} workspace
+ * @param {string} [explicitTask] optional task text from data-algorithm-task
  */
-const addTutor = async(host, workspace) => {
+const addTutor = async(host, workspace, explicitTask = '') => {
     if (!tutor) {
         return;
     }
@@ -173,8 +200,12 @@ const addTutor = async(host, workspace) => {
             name: tutor.name,
             ai: tutor.ai,
             lang: () => '',
-            getTask: () => taskText(host),
-            getWork: () => generate('pseudo', workspace.current()),
+            getTask: () => taskText(host, explicitTask),
+            getWork: () => {
+                const p = workspace.current();
+                const hasBlocks = (p.functions || []).some((f) => f.body && f.body.length > 0);
+                return hasBlocks ? generate('pseudo', p) : '';
+            },
             getProblem: () => problemText(host),
             first: true,
         });
@@ -231,7 +262,7 @@ const show = async(img) => {
         loadMine: work.share && work.contextid ? loadMine : null,
     });
     liveFor(host, workspace.liveTarget(), img.getAttribute('data-algorithm'));
-    addTutor(host, workspace);
+    addTutor(host, workspace, img.getAttribute('data-algorithm-task') || '');
 };
 
 /**
