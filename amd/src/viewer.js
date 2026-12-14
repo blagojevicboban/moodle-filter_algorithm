@@ -281,6 +281,8 @@ const addTutor = async(host, workspace, explicitTask = '') => {
             kind: 'algorithm',
             name: tutor.name,
             ai: tutor.ai,
+            speech: Boolean(tutor.speech),
+            speechlang: tutor.speechlang || '',
             lang: () => '',
             getTask: () => taskText(host, explicitTask),
             getWork: () => {
