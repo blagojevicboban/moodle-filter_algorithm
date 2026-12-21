@@ -22,6 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {restoreAttributes} from 'tiny_algorithm/embed';
+import {buildExercise, exerciseOf, seedFor} from 'tiny_algorithm/exercise-lazy';
 import {deserialize} from 'tiny_algorithm/model';
 import {AlgorithmRunner} from 'tiny_algorithm/runner';
 import {renderProgram} from 'tiny_algorithm/render';
@@ -45,7 +46,7 @@ let observer = null;
 // Code languages of the site and the course (tiny_algorithm/codelang).
 let codeConfig = {};
 // The class view: the context of the page, whether the user sends their copies and whether they see the class.
-let work = {contextid: 0, share: false, view: false, broadcast: false, follow: false};
+let work = {contextid: 0, share: false, view: false, broadcast: false, follow: false, userid: 0};
 // The tutor character (local_labtutor): its settings, or null when it is off on this page.
 let tutor = null;
 
@@ -300,6 +301,25 @@ const addTutor = async(host, workspace, explicitTask = '') => {
 };
 
 /**
+ * What the reader starts from: the algorithm of the page or, for a Parsons or fill-the-gaps exercise, one made from the
+ * solution, the same for a reader every time.
+ *
+ * @param {HTMLImageElement} img
+ * @param {Object} program the algorithm of the image
+ * @param {?Object} solution
+ * @returns {{starter: Object, exercise: ?Object, key: ?string}}
+ */
+const startOf = (img, program, solution) => {
+    const exercise = solution ? exerciseOf(img.classList) : null;
+    if (!exercise) {
+        return {starter: program, exercise: null, key: null};
+    }
+    const source = img.getAttribute('data-algorithm-solution');
+    return {starter: buildExercise(solution, exercise, seedFor(`${work.userid}:${source}`)), exercise,
+        key: JSON.stringify([exercise.kind, exercise.gaps, source])};
+};
+
+/**
  * Replace an algorithm image with its interactive diagram.
  *
  * @param {HTMLImageElement} img
@@ -337,7 +357,7 @@ const show = async(img) => {
     }
     const workspace = new AlgorithmWorkspace(host, {
         ...opts,
-        starter: program,
+        ...startOf(img, program, solution),
         solution,
         tests: deserializeTests(img.getAttribute('data-algorithm-tests')),
         showSolution: img.getAttribute('data-algorithm-showsolution') === '1',
@@ -400,7 +420,7 @@ const mount = (root) => {
  * Start the viewer on the page.
  *
  * @param {Object} [config] code languages of the site and the course
- * @param {Object} [classWork] the class view and follow the teacher: {contextid, share, view, broadcast, follow}
+ * @param {Object} [classWork] the class view and follow the teacher: {contextid, share, view, broadcast, follow, userid}
  * @param {?Object} [tutorConfig] the tutor character of local_labtutor: {contextid, name, ai}, null when it is off
  */
 export const init = async(config = {}, classWork = {}, tutorConfig = null) => {

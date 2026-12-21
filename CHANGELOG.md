@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.23.0 - 2026-12-22 (stable)
+
+- **Parsons and fill-the-gaps exercises on a page** (made in the tiny_algorithm dialog): the diagram opens as the exercise, with its own order or gaps for each reader, the same after a reload and on another device. *Check order* says how many blocks are in their place and marks the others; Run, the tests, Restore original, Class work and Follow the teacher work as for other exercises. Requires tiny_algorithm 2.47.0.
+
 ## 2.22.1 – 2026-12-13 (stable)
 
 - **Tutor sees the failed tests:** the tutor now gets the number of passed tests and, for the first failed tests, the inputs,

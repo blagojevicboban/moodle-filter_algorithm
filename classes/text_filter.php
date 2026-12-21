@@ -43,7 +43,7 @@ class text_filter extends \core_filters\text_filter {
      * @return string
      */
     public function filter($text, array $options = []) {
-        global $PAGE;
+        global $PAGE, $USER;
         // Moodle's HTML cleaning removes the data attributes; the image then keeps only its tiny_algorithm-image class.
         // Interactive images also have the tiny_algorithm-image class, and data-algorithm-run starts with data-algorithm.
         if (!is_string($text) || (strpos($text, 'data-algorithm') === false && strpos($text, 'tiny_algorithm-image') === false)) {
@@ -57,7 +57,9 @@ class text_filter extends \core_filters\text_filter {
             // The class view: students send their copies of the exercises, teachers see the copies of the class.
             $context = $PAGE->context;
             $work = ['contextid' => $context->id, 'share' => false, 'view' => false,
-                'broadcast' => false, 'follow' => false];
+                'broadcast' => false, 'follow' => false,
+                // A Parsons or fill-the-gaps exercise of a page is shuffled for each reader.
+                'userid' => (int) $USER->id];
             if (isloggedin() && !isguestuser() && $context->get_course_context(false)) {
                 $work['share'] = has_capability('filter/algorithm:sharework', $context);
                 $work['view'] = has_capability('filter/algorithm:viewclasswork', $context);
