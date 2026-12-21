@@ -22,7 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {restoreAttributes} from 'tiny_algorithm/embed';
-import {buildExercise, exerciseOf, seedFor} from 'tiny_algorithm/exercise-lazy';
+import {buildExercise, exerciseAttribute, exerciseOf, parseChoices, seedFor} from 'tiny_algorithm/exercise-lazy';
 import {deserialize} from 'tiny_algorithm/model';
 import {AlgorithmRunner} from 'tiny_algorithm/runner';
 import {renderProgram} from 'tiny_algorithm/render';
@@ -315,8 +315,10 @@ const startOf = (img, program, solution) => {
         return {starter: program, exercise: null, key: null};
     }
     const source = img.getAttribute('data-algorithm-solution');
-    return {starter: buildExercise(solution, exercise, seedFor(`${work.userid}:${source}`)), exercise,
-        key: JSON.stringify([exercise.kind, exercise.gaps, source])};
+    // The wrong blocks and the gaps the teacher chose.
+    const choices = img.getAttribute(exerciseAttribute) || '';
+    const starter = buildExercise(solution, {...exercise, ...parseChoices(choices)}, seedFor(`${work.userid}:${source}`));
+    return {starter, exercise, key: JSON.stringify([exercise.kind, exercise.gaps, source, ...(choices ? [choices] : [])])};
 };
 
 /**
