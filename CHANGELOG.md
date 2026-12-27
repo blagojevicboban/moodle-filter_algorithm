@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.25.0 - 2026-12-27 (stable)
+
+- **Faster page loads:** uses `tiny_algorithm/codegenmeta` instead of eagerly loading the full code generator.
+- **Translations & tests:** completed all 15 language packs (including live broadcast and privacy strings), added `tests/privacy/provider_test.php` and a baseline Behat test (`tests/behat/viewer.feature`).
+- Requires tiny_algorithm 2.49.0.
+
 ## 2.24.0 - 2026-12-22 (stable)
 
 - **Exercises with the teacher's choices:** the wrong blocks of a Parsons exercise and the chosen gaps of a fill-the-gaps exercise, made with *Make an exercise* of tiny_algorithm 2.48.0, are part of the exercise a reader gets. Requires tiny_algorithm 2.48.0.
