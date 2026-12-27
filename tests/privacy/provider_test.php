@@ -53,6 +53,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
             'workkey' => $workkey,
             'userid' => $userid,
             'program' => '{"functions":[]}',
+            'position' => '',
             'timemodified' => $now,
         ]);
     }
