@@ -27,7 +27,7 @@ import {deserialize} from 'tiny_algorithm/model';
 import {AlgorithmRunner} from 'tiny_algorithm/runner';
 import {renderProgram} from 'tiny_algorithm/render';
 import {AlgorithmWorkspace} from 'tiny_algorithm/workspace';
-import {generate} from 'tiny_algorithm/codegen';
+import {pseudoText} from 'tiny_algorithm/codegenmeta';
 import {deserializeTests} from 'tiny_algorithm/tests';
 import {load as loadStrings} from 'tiny_algorithm/langstrings';
 import {eventTypes} from 'core_filters/events';
@@ -289,7 +289,7 @@ const addTutor = async(host, workspace, explicitTask = '') => {
             getWork: () => {
                 const p = workspace.current();
                 const hasBlocks = (p.functions || []).some((f) => f.body && f.body.length > 0);
-                return hasBlocks ? generate('pseudo', p) : '';
+                return hasBlocks ? pseudoText(p) : '';
             },
             getProblem: () => problemText(host),
             explain: () => explainProblem(host),

@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['algorithm:broadcast'] = 'Trasmettere un esercizio dal vivo affinché gli studenti possano seguire';
 $string['algorithm:sharework'] = 'Conservare la propria copia di un esercizio sul server (vista della classe, altri dispositivi)';
 $string['algorithm:viewclasswork'] = 'Vedere le copie di un esercizio modificate dagli studenti (vista della classe)';
 $string['codeforce'] = 'Usa questo linguaggio per ogni algoritmo, anche per quelli che ne hanno scelto un altro';
@@ -45,9 +46,16 @@ $string['livestop'] = 'Smetti di seguire';
 $string['livetakecopy'] = 'Prendi una copia';
 $string['pluginname'] = 'Visualizzatore di algoritmi (Esegui / Passo)';
 $string['privacy:metadata'] = 'Il filtro Visualizzatore di algoritmi conserva sul server le copie degli esercizi modificate dagli studenti. Il browser conserva alcune impostazioni di visualizzazione e, nei diagrammi modificabili, la copia dell\'algoritmo dello studente nella sua memoria locale.';
+$string['privacy:metadata:live'] = 'L\'algoritmo del docente durante la trasmissione dal vivo (segui il docente), rimosso al termine della trasmissione o dopo due ore.';
+$string['privacy:metadata:live:contextid'] = 'La pagina con l\'esercizio';
+$string['privacy:metadata:live:program'] = 'L\'algoritmo del docente';
+$string['privacy:metadata:live:timemodified'] = 'L\'ultima modifica';
+$string['privacy:metadata:live:userid'] = 'Il docente';
 $string['privacy:metadata:work'] = 'L\'ultima copia di un esercizio modificata da ogni studente, così che il docente possa vedere il lavoro della classe mentre si svolge e lo studente possa continuare su un altro dispositivo.';
 $string['privacy:metadata:work:contextid'] = 'La pagina con l\'esercizio.';
 $string['privacy:metadata:work:program'] = 'L\'algoritmo dello studente.';
 $string['privacy:metadata:work:timemodified'] = 'Quando la copia è stata salvata.';
 $string['privacy:metadata:work:userid'] = 'Lo studente.';
 $string['privacy:path'] = 'Esercizi di algoritmi';
+$string['privacy:pathlive'] = 'Trasmissioni dal vivo';
+$string['taskcleanupwork'] = 'Elimina le vecchie copie degli esercizi Algorithm';

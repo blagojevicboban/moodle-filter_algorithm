@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['algorithm:broadcast'] = 'Vysielať cvičenie naživo, aby ho študenti mohli sledovať';
 $string['algorithm:sharework'] = 'Uchovávať vlastnú kópiu cvičenia na serveri (pohľad triedy, ďalšie zariadenia)';
 $string['algorithm:viewclasswork'] = 'Zobraziť kópie cvičenia, ktoré žiaci zmenili (pohľad triedy)';
 $string['codeforce'] = 'Použiť tento jazyk pre každý algoritmus, aj pre tie, ktoré si zvolili iný';
@@ -45,9 +46,16 @@ $string['livestop'] = 'Prestať sledovať';
 $string['livetakecopy'] = 'Vziať kópiu';
 $string['pluginname'] = 'Prehliadač algoritmov (Spustiť / Krok)';
 $string['privacy:metadata'] = 'Filter Prehliadač algoritmov ukladá na serveri kópie cvičení zmenené žiakmi. Prehliadač uchováva vo svojom lokálnom úložisku niekoľko nastavení zobrazenia a pri upraviteľných diagramoch žiakovu vlastnú kópiu algoritmu.';
+$string['privacy:metadata:live'] = 'Algoritmus učiteľa počas živého vysielania cvičenia (sledovať učiteľa); odstráni sa po skončení vysielania alebo po dvoch hodinách.';
+$string['privacy:metadata:live:contextid'] = 'Stránka s cvičením';
+$string['privacy:metadata:live:program'] = 'Algoritmus učiteľa';
+$string['privacy:metadata:live:timemodified'] = 'Posledná zmena';
+$string['privacy:metadata:live:userid'] = 'Učiteľ';
 $string['privacy:metadata:work'] = 'Posledná kópia cvičenia, ktorú každý žiak zmenil, aby učiteľ mohol vidieť prácu triedy počas hodiny a žiak mohol pokračovať na inom zariadení.';
 $string['privacy:metadata:work:contextid'] = 'Stránka s cvičením.';
 $string['privacy:metadata:work:program'] = 'Žiakov algoritmus.';
 $string['privacy:metadata:work:timemodified'] = 'Kedy bola kópia uložená.';
 $string['privacy:metadata:work:userid'] = 'Žiak.';
 $string['privacy:path'] = 'Cvičenia s algoritmami';
+$string['privacy:pathlive'] = 'Živé vysielania';
+$string['taskcleanupwork'] = 'Odstrániť staré kópie cvičení Algorithm';

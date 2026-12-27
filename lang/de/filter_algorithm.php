@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['algorithm:broadcast'] = 'Eine Übung live übertragen, damit Lernende folgen können';
 $string['algorithm:sharework'] = 'Eigene Kopie einer Übung auf dem Server behalten (Klassenansicht, andere Geräte)';
 $string['algorithm:viewclasswork'] = 'Die Kopien einer Übung sehen, die die Lernenden geändert haben (Klassenansicht)';
 $string['codeforce'] = 'Diese Sprache für jeden Algorithmus verwenden, auch für die, die eine andere gewählt haben';
@@ -45,9 +46,16 @@ $string['livestop'] = 'Nicht mehr folgen';
 $string['livetakecopy'] = 'Kopie übernehmen';
 $string['pluginname'] = 'Algorithmus-Betrachter (Ausführen / Schritt)';
 $string['privacy:metadata'] = 'Der Filter Algorithmus-Betrachter speichert die geänderten Kopien von Übungen der Lernenden auf dem Server. Der Browser speichert einige Anzeigeeinstellungen und, in bearbeitbaren Diagrammen, die eigene Kopie des Algorithmus der Lernenden in seinem lokalen Speicher.';
+$string['privacy:metadata:live'] = 'Der Algorithmus der Lehrkraft während einer Live-Übertragung (Lehrkraft folgen); wird nach Ende der Übertragung oder nach zwei Stunden gelöscht.';
+$string['privacy:metadata:live:contextid'] = 'Die Seite mit der Übung';
+$string['privacy:metadata:live:program'] = 'Der Algorithmus der Lehrkraft';
+$string['privacy:metadata:live:timemodified'] = 'Die letzte Änderung';
+$string['privacy:metadata:live:userid'] = 'Die Lehrkraft';
 $string['privacy:metadata:work'] = 'Die letzte Kopie einer Übung, die jede/r Lernende geändert hat, damit die Lehrkraft die Arbeit der Klasse während der Übung sehen und die/der Lernende auf einem anderen Gerät weiterarbeiten kann.';
 $string['privacy:metadata:work:contextid'] = 'Die Seite mit der Übung.';
 $string['privacy:metadata:work:program'] = 'Der Algorithmus der/des Lernenden.';
 $string['privacy:metadata:work:timemodified'] = 'Wann die Kopie gespeichert wurde.';
 $string['privacy:metadata:work:userid'] = 'Die/der Lernende.';
 $string['privacy:path'] = 'Algorithmus-Übungen';
+$string['privacy:pathlive'] = 'Live-Übertragungen';
+$string['taskcleanupwork'] = 'Alte Kopien von Algorithm-Übungen löschen';

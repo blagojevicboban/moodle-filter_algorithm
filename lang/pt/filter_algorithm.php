@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['algorithm:broadcast'] = 'Transmitir um exercício ao vivo para os alunos acompanharem';
 $string['algorithm:sharework'] = 'Guardar a própria cópia de um exercício no servidor (vista da turma, outros dispositivos)';
 $string['algorithm:viewclasswork'] = 'Ver as cópias de um exercício que os alunos alteraram (vista da turma)';
 $string['codeforce'] = 'Usar esta linguagem em todos os algoritmos, também nos que escolheram outra';
@@ -45,9 +46,16 @@ $string['livestop'] = 'Deixar de seguir';
 $string['livetakecopy'] = 'Ficar com uma cópia';
 $string['pluginname'] = 'Visualizador de algoritmos (Executar / Passo a passo)';
 $string['privacy:metadata'] = 'O filtro Visualizador de algoritmos guarda no servidor as cópias de exercícios alteradas pelos alunos. O navegador guarda algumas definições de visualização e, nos diagramas editáveis, a cópia do algoritmo do aluno no seu armazenamento local.';
+$string['privacy:metadata:live'] = 'O algoritmo do professor durante a transmissão ao vivo (acompanhar o professor), removido quando a transmissão termina ou duas horas depois.';
+$string['privacy:metadata:live:contextid'] = 'A página com o exercício';
+$string['privacy:metadata:live:program'] = 'O algoritmo do professor';
+$string['privacy:metadata:live:timemodified'] = 'A última alteração';
+$string['privacy:metadata:live:userid'] = 'O professor';
 $string['privacy:metadata:work'] = 'A última cópia de um exercício alterada por cada aluno, para que o professor possa ver o trabalho da turma enquanto é feito e o aluno possa continuar noutro dispositivo.';
 $string['privacy:metadata:work:contextid'] = 'A página com o exercício.';
 $string['privacy:metadata:work:program'] = 'O algoritmo do aluno.';
 $string['privacy:metadata:work:timemodified'] = 'Quando a cópia foi guardada.';
 $string['privacy:metadata:work:userid'] = 'O aluno.';
 $string['privacy:path'] = 'Exercícios de algoritmos';
+$string['privacy:pathlive'] = 'Transmissões ao vivo';
+$string['taskcleanupwork'] = 'Excluir cópias antigas de exercícios Algorithm';

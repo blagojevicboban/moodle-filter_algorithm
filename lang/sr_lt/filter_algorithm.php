@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['algorithm:broadcast'] = 'Emituj vežbu uživo da učenici mogu da prate';
 $string['algorithm:sharework'] = 'Čuvanje sopstvene kopije vežbe na serveru (prikaz razreda, drugi uređaji)';
 $string['algorithm:viewclasswork'] = 'Pregled kopija vežbe koje su učenici menjali (prikaz razreda)';
 $string['codeforce'] = 'Koristi ovaj jezik za svaki algoritam, i za one koji su izabrali drugi';
@@ -45,9 +46,16 @@ $string['livestop'] = 'Prestani da pratiš';
 $string['livetakecopy'] = 'Uzmi kopiju';
 $string['pluginname'] = 'Prikaz algoritma (Pokreni / Korak)';
 $string['privacy:metadata'] = 'Filter za prikaz algoritama čuva na serveru kopije vežbi koje su učenici menjali. Pregledač u svom lokalnom skladištu čuva nekoliko podešavanja prikaza i, kod dijagrama koje učenici mogu da menjaju, učenikovu kopiju algoritma.';
+$string['privacy:metadata:live'] = 'Nastavnikov algoritam vežbe dok je emituje uživo (prati nastavnika); briše se po završetku emitovanja ili posle dva sata.';
+$string['privacy:metadata:live:contextid'] = 'Stranica sa vežbom';
+$string['privacy:metadata:live:program'] = 'Nastavnikov algoritam';
+$string['privacy:metadata:live:timemodified'] = 'Poslednja izmena';
+$string['privacy:metadata:live:userid'] = 'Nastavnik';
 $string['privacy:metadata:work'] = 'Poslednja kopija vežbe koju je svaki učenik menjao, da bi nastavnik video rad razreda dok traje, a učenik mogao da nastavi na drugom uređaju.';
 $string['privacy:metadata:work:contextid'] = 'Stranica sa vežbom.';
 $string['privacy:metadata:work:program'] = 'Algoritam učenika.';
 $string['privacy:metadata:work:timemodified'] = 'Kada je kopija sačuvana.';
 $string['privacy:metadata:work:userid'] = 'Učenik.';
 $string['privacy:path'] = 'Vežbe sa algoritmima';
+$string['privacy:pathlive'] = 'Emitovanja uživo';
+$string['taskcleanupwork'] = 'Obriši stare kopije Algorithm vežbi';

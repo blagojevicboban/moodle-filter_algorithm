@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['algorithm:broadcast'] = 'Emitir un ejercicio en directo para que los estudiantes lo sigan';
 $string['algorithm:sharework'] = 'Guardar la propia copia de un ejercicio en el servidor (vista de la clase, otros dispositivos)';
 $string['algorithm:viewclasswork'] = 'Ver las copias de un ejercicio que los estudiantes cambiaron (vista de la clase)';
 $string['codeforce'] = 'Usar este lenguaje para todos los algoritmos, también para los que eligieron otro';
@@ -45,9 +46,16 @@ $string['livestop'] = 'Dejar de seguir';
 $string['livetakecopy'] = 'Tomar una copia';
 $string['pluginname'] = 'Visor de algoritmos (Ejecutar / Paso a paso)';
 $string['privacy:metadata'] = 'El filtro Visor de algoritmos guarda en el servidor las copias de ejercicios cambiadas por los estudiantes. El navegador guarda algunos ajustes de visualización y, en los diagramas editables, la copia del algoritmo del estudiante en su almacenamiento local.';
+$string['privacy:metadata:live'] = 'El algoritmo del profesor mientras lo emite en directo (seguir al profesor); se elimina al finalizar la emisión o dos horas después.';
+$string['privacy:metadata:live:contextid'] = 'La página con el ejercicio';
+$string['privacy:metadata:live:program'] = 'El algoritmo del profesor';
+$string['privacy:metadata:live:timemodified'] = 'El último cambio';
+$string['privacy:metadata:live:userid'] = 'El profesor';
 $string['privacy:metadata:work'] = 'La última copia de un ejercicio que cambió cada estudiante, para que el profesor pueda ver el trabajo de la clase mientras se hace y el estudiante pueda continuar en otro dispositivo.';
 $string['privacy:metadata:work:contextid'] = 'La página con el ejercicio.';
 $string['privacy:metadata:work:program'] = 'El algoritmo del estudiante.';
 $string['privacy:metadata:work:timemodified'] = 'Cuándo se guardó la copia.';
 $string['privacy:metadata:work:userid'] = 'El estudiante.';
 $string['privacy:path'] = 'Ejercicios de algoritmos';
+$string['privacy:pathlive'] = 'Emisiones en directo';
+$string['taskcleanupwork'] = 'Eliminar copias antiguas de ejercicios de Algorithm';

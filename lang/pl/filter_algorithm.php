@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['algorithm:broadcast'] = 'Transmituj ćwiczenie na żywo, aby uczniowie mogli śledzić';
 $string['algorithm:sharework'] = 'Przechowywanie własnej kopii ćwiczenia na serwerze (widok klasy, inne urządzenia)';
 $string['algorithm:viewclasswork'] = 'Przeglądanie kopii ćwiczenia zmienionych przez uczniów (widok klasy)';
 $string['codeforce'] = 'Używaj tego języka dla każdego algorytmu, także dla tych, które wybrały inny';
@@ -45,9 +46,16 @@ $string['livestop'] = 'Przestań śledzić';
 $string['livetakecopy'] = 'Weź kopię';
 $string['pluginname'] = 'Przeglądarka algorytmów (Uruchom / Krok)';
 $string['privacy:metadata'] = 'Filtr Przeglądarka algorytmów przechowuje na serwerze zmienione przez uczniów kopie ćwiczeń. Przeglądarka internetowa przechowuje kilka ustawień wyświetlania oraz, w edytowalnych diagramach, własną kopię algorytmu ucznia w swojej pamięci lokalnej.';
+$string['privacy:metadata:live'] = 'Algorytm nauczyciela podczas transmisji na żywo (śledź nauczyciela), usuwany po zakończeniu transmisji lub po dwóch godzinach.';
+$string['privacy:metadata:live:contextid'] = 'Strona z ćwiczeniem';
+$string['privacy:metadata:live:program'] = 'Algorytm nauczyciela';
+$string['privacy:metadata:live:timemodified'] = 'Ostatnia zmiana';
+$string['privacy:metadata:live:userid'] = 'Nauczyciel';
 $string['privacy:metadata:work'] = 'Ostatnia kopia ćwiczenia zmieniona przez każdego ucznia, aby nauczyciel mógł widzieć pracę klasy w trakcie zajęć, a uczeń mógł kontynuować na innym urządzeniu.';
 $string['privacy:metadata:work:contextid'] = 'Strona z ćwiczeniem.';
 $string['privacy:metadata:work:program'] = 'Algorytm ucznia.';
 $string['privacy:metadata:work:timemodified'] = 'Kiedy kopia została zapisana.';
 $string['privacy:metadata:work:userid'] = 'Uczeń.';
 $string['privacy:path'] = 'Ćwiczenia z algorytmów';
+$string['privacy:pathlive'] = 'Transmisje na żywo';
+$string['taskcleanupwork'] = 'Usuń stare kopie ćwiczeń Algorithm';

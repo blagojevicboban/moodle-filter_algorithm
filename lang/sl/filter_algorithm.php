@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['algorithm:broadcast'] = 'Oddajaj vajo v živo, da lahko učenci sledijo';
 $string['algorithm:sharework'] = 'Hranjenje lastne kopije vaje na strežniku (pogled razreda, druge naprave)';
 $string['algorithm:viewclasswork'] = 'Ogled kopij vaje, ki so jih učenci spremenili (pogled razreda)';
 $string['codeforce'] = 'Uporabi ta jezik za vsak algoritem, tudi za tiste, ki so izbrali drugega';
@@ -45,9 +46,16 @@ $string['livestop'] = 'Nehaj spremljati';
 $string['livetakecopy'] = 'Vzemi kopijo';
 $string['pluginname'] = 'Pregledovalnik algoritmov (Zaženi / Korak)';
 $string['privacy:metadata'] = 'Filter Pregledovalnik algoritmov na strežniku hrani kopije vaj, ki so jih učenci spremenili. Brskalnik v svoji lokalni shrambi hrani nekaj nastavitev prikaza in, pri diagramih, ki jih je mogoče urejati, učenčevo kopijo algoritma.';
+$string['privacy:metadata:live'] = 'Učiteljev algoritem med oddajanjem vaje v živo (sledi učitelju); odstrani se ob koncu oddajanja ali po dveh urah.';
+$string['privacy:metadata:live:contextid'] = 'Stran z vajo';
+$string['privacy:metadata:live:program'] = 'Učiteljev algoritem';
+$string['privacy:metadata:live:timemodified'] = 'Zadnja sprememba';
+$string['privacy:metadata:live:userid'] = 'Učitelj';
 $string['privacy:metadata:work'] = 'Zadnja kopija vaje, ki jo je spremenil vsak učenec, da lahko učitelj med delom vidi delo razreda, učenec pa lahko nadaljuje na drugi napravi.';
 $string['privacy:metadata:work:contextid'] = 'Stran z vajo.';
 $string['privacy:metadata:work:program'] = 'Učenčev algoritem.';
 $string['privacy:metadata:work:timemodified'] = 'Kdaj je bila kopija shranjena.';
 $string['privacy:metadata:work:userid'] = 'Učenec.';
 $string['privacy:path'] = 'Vaje z algoritmi';
+$string['privacy:pathlive'] = 'Oddajanja v živo';
+$string['taskcleanupwork'] = 'Izbriši stare kopije vaj Algorithm';
