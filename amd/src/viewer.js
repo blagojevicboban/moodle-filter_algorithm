@@ -264,6 +264,23 @@ const explainProblem = (host) => {
 };
 
 /**
+ * Outcome of the last run or tests: 'error', 'ok', or '' when nothing has been run yet.
+ *
+ * @param {HTMLElement} host
+ * @returns {string}
+ */
+const outcomeOf = (host) => {
+    if (runError(host)) {
+        return 'error';
+    }
+    const state = testState(host);
+    if (state.total) {
+        return state.failed.length ? 'error' : 'ok';
+    }
+    return '';
+};
+
+/**
  * Add the tutor character to an exercise, when the site has local_labtutor and it is on for this page. The tutor gets the
  * student's flowchart as pseudo-code and answers with hints, never with the solution.
  *
@@ -282,6 +299,7 @@ const addTutor = async(host, workspace, explicitTask = '') => {
             kind: 'algorithm',
             name: tutor.name,
             ai: tutor.ai,
+            openquiz: Boolean(tutor.openquiz),
             speech: Boolean(tutor.speech),
             speechlang: tutor.speechlang || '',
             lang: () => '',
@@ -292,6 +310,7 @@ const addTutor = async(host, workspace, explicitTask = '') => {
                 return hasBlocks ? pseudoText(p) : '';
             },
             getProblem: () => problemText(host),
+            getOutcome: () => outcomeOf(host),
             explain: () => explainProblem(host),
             first: true,
         });
