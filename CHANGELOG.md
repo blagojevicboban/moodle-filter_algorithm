@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.25.1 - 2026-12-30 (stable)
+
+- **Lab tutor:** with local_labtutor 0.5.1 the tutor learns from the exercise whether the last run and the tests passed, and says why the AI is paused during a quiz.
+
 ## 2.25.0 - 2026-12-27 (stable)
 
 - **Faster page loads:** uses `tiny_algorithm/codegenmeta` instead of eagerly loading the full code generator.

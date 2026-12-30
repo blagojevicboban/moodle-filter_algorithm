@@ -264,7 +264,8 @@ const explainProblem = (host) => {
 };
 
 /**
- * Outcome of the last run or tests: 'error', 'ok', or '' when nothing has been run yet.
+ * Outcome of the last run or tests: 'error', 'ok', or '' when nothing has been run yet or the algorithm has changed since
+ * the tests.
  *
  * @param {HTMLElement} host
  * @returns {string}
@@ -274,7 +275,7 @@ const outcomeOf = (host) => {
         return 'error';
     }
     const state = testState(host);
-    if (state.total) {
+    if (state.total && !host.querySelector('.tiny_algorithm-tests-stale')) {
         return state.failed.length ? 'error' : 'ok';
     }
     return '';
@@ -299,7 +300,7 @@ const addTutor = async(host, workspace, explicitTask = '') => {
             kind: 'algorithm',
             name: tutor.name,
             ai: tutor.ai,
-            openquiz: Boolean(tutor.openquiz),
+            openquiz: tutor.openquiz || '',
             speech: Boolean(tutor.speech),
             speechlang: tutor.speechlang || '',
             lang: () => '',
